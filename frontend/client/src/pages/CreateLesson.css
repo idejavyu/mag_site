@@ -1,0 +1,305 @@
+.create-lesson {
+  padding: 12px 0 32px;
+}
+
+.create-lesson__breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.create-lesson__crumb-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #60a5fa;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.create-lesson__crumb-btn:hover {
+  text-decoration: underline;
+}
+
+.create-lesson__card {
+  background-color: #e2e8f0;
+  color: #0f172a;
+  border-radius: 14px;
+  padding: 24px 26px;
+  text-align: left;
+}
+
+.create-lesson__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.create-lesson__title {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+.create-lesson__publish-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.create-lesson__meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.create-lesson__new-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.create-lesson__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.create-lesson__label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.create-lesson__input,
+.create-lesson__select,
+.create-lesson__textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  padding: 9px 12px;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-size: 0.94rem;
+}
+
+.create-lesson__select--sm {
+  width: auto;
+  padding: 5px 10px;
+  font-size: 0.86rem;
+}
+
+.create-lesson__input--sm {
+  padding: 6px 8px;
+  font-size: 0.86rem;
+}
+
+.create-lesson__textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+.create-lesson__textarea--code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.create-lesson__blocks-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.create-lesson__subtitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.create-lesson__add-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.create-lesson__type-btn,
+.create-lesson__secondary-btn,
+.create-lesson__primary-btn,
+.create-lesson__mini-btn {
+  border-radius: 8px;
+  border: 1px solid #94a3b8;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.create-lesson__type-btn {
+  padding: 6px 11px;
+  background-color: #cbd5e1;
+  color: #0f172a;
+  font-size: 0.84rem;
+}
+
+.create-lesson__type-btn:hover {
+  background-color: #bcc8d6;
+}
+
+.create-lesson__blocks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.create-lesson__block-card {
+  background-color: #cbd5e1;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.create-lesson__block-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.create-lesson__block-index {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.create-lesson__block-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.create-lesson__mini-btn {
+  padding: 4px 9px;
+  background-color: #e2e8f0;
+  color: #0f172a;
+  font-size: 0.85rem;
+}
+
+.create-lesson__mini-btn--danger {
+  color: #991b1b;
+}
+
+.create-lesson__table-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.create-lesson__table-wrap {
+  overflow-x: auto;
+}
+
+.create-lesson__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.create-lesson__table th,
+.create-lesson__table td {
+  padding: 4px;
+}
+
+.create-lesson__preview {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #e2e8f0;
+}
+
+.create-lesson__preview-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.create-lesson__preview-img {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 8px;
+  display: block;
+}
+
+.create-lesson__preview-iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+  background-color: #0f172a;
+}
+
+.create-lesson__preview-iframe--doc {
+  aspect-ratio: auto;
+  height: 420px;
+}
+
+.create-lesson__field-error {
+  font-size: 0.8rem;
+  color: #b91c1c;
+}
+
+.create-lesson__error {
+  color: #b91c1c;
+  font-weight: 600;
+  margin: 14px 0 0;
+}
+
+.create-lesson__info {
+  color: #0369a1;
+  font-weight: 600;
+  margin: 14px 0 0;
+}
+
+.create-lesson__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.create-lesson__secondary-btn {
+  padding: 9px 16px;
+  background-color: #cbd5e1;
+  color: #0f172a;
+  font-size: 0.92rem;
+}
+
+.create-lesson__primary-btn {
+  padding: 9px 18px;
+  border-color: #0284c7;
+  background-color: #0891b2;
+  color: #ffffff;
+  font-size: 0.92rem;
+}
+
+.create-lesson__primary-btn:hover:not(:disabled) {
+  background-color: #0e7490;
+}
+
+@media (max-width: 768px) {
+  .create-lesson__meta-grid {
+    grid-template-columns: 1fr;
+  }
+}

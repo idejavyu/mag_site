@@ -1,0 +1,218 @@
+.admin-classes-page {
+  padding: 16px 0;
+  color: inherit;
+}
+
+.admin-classes-page__back-btn {
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background-color: #2b323c;
+  color: #f3f4f6;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.admin-classes-page__back-btn:hover {
+  background-color: #374151;
+}
+
+.admin-classes-page__title {
+  margin: 0 0 20px;
+}
+
+.admin-classes-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+  .admin-classes-page__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-classes-page__col {
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background-color: #1e242b;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.admin-classes-page__col-title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.admin-classes-page__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-classes-page__field label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.admin-classes-page__control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background-color: #262c34;
+  color: #f3f4f6;
+  font-size: 0.92rem;
+}
+
+.admin-classes-page__control option {
+  background-color: #1e242b;
+  color: #f3f4f6;
+}
+
+.admin-classes-page__subbox {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-classes-page__subbox-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.admin-classes-page__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.admin-classes-page__candidates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.admin-classes-page__row,
+.admin-classes-page__candidate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background-color: #262c34;
+}
+
+.admin-classes-page__candidate-row {
+  justify-content: flex-start;
+  cursor: pointer;
+}
+
+.admin-classes-page__name {
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.admin-classes-page__meta {
+  margin-left: auto;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.admin-classes-page__remove-btn {
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  background-color: rgba(220, 38, 38, 0.2);
+  color: #fecaca;
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.admin-classes-page__remove-btn:hover:not(:disabled) {
+  background-color: rgba(220, 38, 38, 0.35);
+}
+
+.admin-classes-page__select-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-classes-page__count,
+.admin-classes-page__empty {
+  font-size: 0.86rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
+.admin-classes-page__btn {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background-color: #2b323c;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.admin-classes-page__btn:hover:not(:disabled) {
+  background-color: #374151;
+}
+
+.admin-classes-page__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.admin-classes-page__btn--primary {
+  width: 100%;
+  margin-top: auto;
+  background-color: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.admin-classes-page__btn--primary:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.admin-classes-page__status {
+  color: #86efac;
+  margin: 0 0 12px;
+}
+
+.admin-classes-page__error {
+  color: #fca5a5;
+  margin: 0 0 12px;
+}

@@ -13,13 +13,13 @@ async function createManualUser() {
         const passwordHash = await bcrypt.hash(plainPassword, 10);
 
         const user = await User.create({
-            email: 'student@student.com',
-            login: 'student',
+            email: 'student5@test.com',
+            login: 'student5',
             passwordHash,
             role: 'student',
-            firstName: 'Студент',
-            middleName: 'Студентович',
-            lastName: 'Студентенко',
+            firstName: 'Василь',
+            middleName: 'Омелянович',
+            lastName: 'Попович',
         });
 
         console.log('Користувача створено:', {

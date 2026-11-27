@@ -54,8 +54,8 @@ export default function MainLayout({
   const currentActiveItem = getItemByPathname(pathname) ?? activeItem;
 
   const isAccountActive =
-  (isAuthenticated && currentActiveItem === 'profile') ||
-  (!isAuthenticated && currentActiveItem === 'login');
+    (isAuthenticated && currentActiveItem === 'profile') ||
+    (!isAuthenticated && currentActiveItem === 'login');
 
 
   const handleItemClick = (itemId) => {
@@ -85,30 +85,30 @@ export default function MainLayout({
   };
 
   const formatFullName = (user) => {
-  if (!user) return '';
-  const fullName = [user.firstName, user.middleName, user.lastName]
-    .map((part) => (part || '').trim())
-    .filter(Boolean)
-    .join(' ');
+    if (!user) return '';
+    const fullName = [user.firstName, user.middleName, user.lastName]
+      .map((part) => (part || '').trim())
+      .filter(Boolean)
+      .join(' ');
 
-  return fullName || user.login || '';
-};
+    return fullName || user.login || '';
+  };
 
-const ROLE_LABELS = {
-  admin: 'Адміністратор',
-  teacher: 'Викладач',
-  student: 'Учень',
-  parent: 'Батько',
-};
+  const ROLE_LABELS = {
+    admin: 'Адміністратор',
+    teacher: 'Учитель',
+    student: 'Учень',
+    parent: 'Батько',
+  };
 
-const formatRole = (role) => {
-  if (!role) return '';
-  return ROLE_LABELS[role] || role;
-};
+  const formatRole = (role) => {
+    if (!role) return '';
+    return ROLE_LABELS[role] || role;
+  };
 
-const { user } = useAuth();
-const fullName = formatFullName(user);
-const roleLabel = formatRole(user?.role);
+  const { user } = useAuth();
+  const fullName = formatFullName(user);
+  const roleLabel = formatRole(user?.role);
 
   return (
     <div className="layout">
@@ -165,7 +165,7 @@ const roleLabel = formatRole(user?.role);
             <button
               type="button"
               aria-current={
-                isAccountActive? 'page' : undefined
+                isAccountActive ? 'page' : undefined
               }
               className={`nav-btn ${isAccountActive ? 'nav-btn--active' : ''
                 }`}
@@ -177,19 +177,19 @@ const roleLabel = formatRole(user?.role);
           </div>
 
           {isAuthenticated && (fullName || roleLabel) && (
-              <div className="sidebar__user-meta">
-                {fullName && (
-                  <div className="sidebar__user-name" title={fullName}>
-                    {fullName}
-                  </div>
-                )}
-                {roleLabel && (
-                  <div className="sidebar__user-role" title={roleLabel}>
-                    {roleLabel}
-                  </div>
-                )}
-              </div>
-            )}
+            <div className="sidebar__user-meta">
+              {fullName && (
+                <div className="sidebar__user-name" title={fullName}>
+                  {fullName}
+                </div>
+              )}
+              {roleLabel && (
+                <div className="sidebar__user-role" title={roleLabel}>
+                  {roleLabel}
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="sidebar__footer">
             <div>Зворотній зв&apos;язок · Якась інформація</div>

@@ -1,0 +1,217 @@
+.create-activity-page {
+  padding: 16px 0;
+  color: inherit;
+}
+
+.create-activity-page__breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #9ca3af;
+  margin-bottom: 12px;
+}
+
+.create-activity-page__breadcrumb-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #93c5fd;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.create-activity-page__breadcrumb-btn:hover {
+  text-decoration: underline;
+}
+
+.create-activity-page__title {
+  margin: 0 0 6px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.create-activity-page__subtitle {
+  margin: 0 0 22px;
+  font-size: 0.95rem;
+  color: #9ca3af;
+}
+
+.create-activity-page__form {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background-color: #1e242b;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.create-activity-page__row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.create-activity-page__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.create-activity-page__field label {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #e5e7eb;
+}
+
+.create-activity-page__control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background-color: #262c34;
+  color: #f3f4f6;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.create-activity-page__control option {
+  background-color: #1e242b;
+  color: #f3f4f6;
+}
+
+.create-activity-page__control:focus {
+  outline: none;
+  border-color: #60a5fa;
+}
+
+.create-activity-page__textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.create-activity-page__checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.create-activity-page__checkbox-row input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.create-activity-page__checkbox-label {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.create-activity-page__themes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.create-activity-page__theme-btn {
+  padding: 5px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background-color: #262c34;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.create-activity-page__theme-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.create-activity-page__theme-btn--active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px #3b82f6;
+}
+
+.create-activity-page__theme-swatch {
+  display: block;
+  width: 100%;
+  height: 36px;
+  border-radius: 7px;
+}
+
+.create-activity-page__theme-swatch--blue {
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+}
+
+.create-activity-page__theme-swatch--green {
+  background: linear-gradient(135deg, #15803d, #22c55e);
+}
+
+.create-activity-page__theme-swatch--amber {
+  background: linear-gradient(135deg, #b45309, #f59e0b);
+}
+
+.create-activity-page__theme-swatch--purple {
+  background: linear-gradient(135deg, #6d28d9, #a855f7);
+}
+
+.create-activity-page__theme-swatch--rose {
+  background: linear-gradient(135deg, #be123c, #f43f5e);
+}
+
+.create-activity-page__theme-swatch--teal {
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+}
+
+.create-activity-page__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.create-activity-page__btn {
+  padding: 9px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background-color: #2b323c;
+  color: #f3f4f6;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.create-activity-page__btn--primary {
+  width: 100%;
+  background-color: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.create-activity-page__btn--primary:hover {
+  background-color: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .create-activity-page__row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .create-activity-page__themes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

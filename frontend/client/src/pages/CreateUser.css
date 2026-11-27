@@ -1,0 +1,118 @@
+.create-user-page {
+  padding: 16px 0;
+  color: inherit;
+}
+
+.create-user-page__back-btn {
+  margin-bottom: 16px;
+}
+
+.create-user-page__title {
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+.create-user-page__form {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.create-user-page__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.create-user-page__field label {
+  font-size: 0.92rem;
+  font-weight: 500;
+  opacity: 0.95;
+}
+
+.create-user-page__control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background-color: #1e242b;
+  color: #f3f4f6;
+  font-size: 0.95rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.create-user-page__control option {
+  background-color: #1e242b;
+  color: #f3f4f6;
+}
+
+.create-user-page__control:focus {
+  outline: none;
+  border-color: #60a5fa;
+}
+
+.create-user-page__control:disabled {
+  background-color: #262c34;
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.12);
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+.create-user-page__btn {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background-color: #2b323c;
+  color: #f3f4f6;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.create-user-page__btn:hover:not(:disabled) {
+  background-color: #374151;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.create-user-page__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.create-user-page__btn--primary {
+  width: 100%;
+  margin-top: 6px;
+  background-color: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.create-user-page__btn--primary:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.create-user-page__message {
+  margin: 4px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.create-user-page__message--error {
+  background-color: rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+}
+
+.create-user-page__message--success {
+  background-color: rgba(22, 163, 74, 0.2);
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  color: #bbf7d0;
+}

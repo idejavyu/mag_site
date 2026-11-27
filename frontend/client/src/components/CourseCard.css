@@ -1,0 +1,182 @@
+/* src/components/CourseCard.css */
+.course-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background-color: #1e242b;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.course-card__banner {
+  height: 104px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.course-card__banner--blue {
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+}
+
+.course-card__banner--green {
+  background: linear-gradient(135deg, #15803d, #22c55e);
+}
+
+.course-card__banner--amber {
+  background: linear-gradient(135deg, #b45309, #f59e0b);
+}
+
+.course-card__banner--purple {
+  background: linear-gradient(135deg, #6d28d9, #a855f7);
+}
+
+.course-card__banner--rose {
+  background: linear-gradient(135deg, #be123c, #f43f5e);
+}
+
+.course-card__banner--teal {
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+}
+
+/* 1) Квадратний бокс із відступами всередині та заокругленими краями */
+.course-card__icon-box {
+  width: 52px;
+  height: 52px;
+  padding: 6px;
+  border-radius: 12px;
+  background-color: rgba(176, 179, 185, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.course-card__icon-img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  object-fit: contain;
+  display: block;
+}
+
+.course-card__body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.course-card__meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #93c5fd;
+}
+
+/* 2) Відступ між іконкою оновлення та датою */
+.course-card__updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #9ca3af;
+}
+
+.course-card__meta-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.course-card__title {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: #f9fafb;
+  cursor: pointer;
+}
+
+.course-card__title:hover {
+  color: #93c5fd;
+}
+
+.course-card__description {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+  flex: 1;
+}
+
+/* 3) Відступи зліва, справа та знизу + 4) помітніші елементи */
+.course-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px 14px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #f3f4f6;
+}
+
+.course-card__stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.course-card__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.course-card__stat-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.course-card__edit-btn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 6px 9px;
+  color: #f3f4f6;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.course-card__edit-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.course-card__edit-icon {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  display: block;
+}

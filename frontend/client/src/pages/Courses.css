@@ -1,0 +1,250 @@
+/* src/pages/Courses.css */
+.courses-page {
+  padding: 16px 0;
+  color: inherit;
+}
+
+.courses-page__breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #9ca3af;
+  margin-bottom: 10px;
+}
+
+.courses-page__breadcrumb-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #93c5fd;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.courses-page__breadcrumb-btn:hover {
+  text-decoration: underline;
+}
+
+.courses-page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.courses-page__header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.courses-page__title {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.courses-page__subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #9ca3af;
+}
+
+.courses-page__btn,
+.courses-page__control {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  color: #f3f4f6;
+  font-size: 0.92rem;
+}
+
+.courses-page__btn {
+  padding: 8px 14px;
+  background-color: #2b323c;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.courses-page__btn:hover:not(:disabled) {
+  background-color: #374151;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.courses-page__btn--primary,
+.courses-page__pill--active {
+  background-color: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.courses-page__btn--primary:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.courses-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 22px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background-color: #1e242b;
+}
+
+.courses-page__control {
+  padding: 8px 10px;
+  background-color: #262c34;
+}
+
+.courses-page__control--search {
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+
+.courses-page__control option {
+  background-color: #1e242b;
+  color: #f3f4f6;
+}
+
+.courses-page__type-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.courses-page__pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: #262c34;
+  color: #e5e7eb;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.courses-page__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 1280px) {
+  .courses-page__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .courses-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .courses-page__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.course-detail__practice-student,
+.course-detail__practice-start-box,
+.course-detail__tasks-runner-list,
+.course-detail__history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.course-detail__practice-meta-card,
+.course-detail__runner-task-card {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.course-detail__practice-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: #0f172a;
+}
+
+.course-detail__practice-summary {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: #1e293b;
+}
+
+.course-detail__runner-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background-color: #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.course-detail__runner-badge {
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.course-detail__runner-timers {
+  display: flex;
+  gap: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.course-detail__runner-task-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #0f172a;
+}
+
+.course-detail__submissions-history {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #cbd5e1;
+  text-align: left;
+}
+
+.course-detail__history-item {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.course-detail__history-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.88rem;
+  color: #0f172a;
+}
