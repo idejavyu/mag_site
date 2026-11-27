@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import './MainLayout.css';
 import logoImg from '../assets/logo.png';
+import arrowIcon from '../assets/arrow.png';
 import coursesIcon from '../assets/courses.png';
 import scheduleIcon from '../assets/schedule.png';
 import journalIcon from '../assets/journal.png';
@@ -8,8 +10,6 @@ import adminIcon from '../assets/admin.png';
 import profileIcon from '../assets/profile.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-
-
 
 const MAIN_ITEMS = [
   { id: 'courses', label: 'Курси', path: '/courses', icon: coursesIcon },
@@ -39,6 +39,13 @@ const getItemByPathname = (pathname) => {
   return null;
 };
 
+const ROLE_LABELS = {
+  admin: 'Адміністратор',
+  teacher: 'Учитель',
+  student: 'Учень',
+  parent: 'Батько',
+};
+
 export default function MainLayout({
   children,
   activeItem = null,
@@ -47,9 +54,12 @@ export default function MainLayout({
   isAdmin = false,
   isAuthenticated = false,
 }) {
-
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { user } = useAuth();
+
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const currentActiveItem = getItemByPathname(pathname) ?? activeItem;
 
@@ -57,10 +67,14 @@ export default function MainLayout({
     (isAuthenticated && currentActiveItem === 'profile') ||
     (!isAuthenticated && currentActiveItem === 'login');
 
+  useEffect(() => {
+    setIsMobileOpen(false);
+  }, [pathname]);
 
   const handleItemClick = (itemId) => {
     if (!isAuthenticated) return;
     onSelectItem?.(itemId);
+    setIsMobileOpen(false);
 
     const targetPath = ROUTE_BY_ITEM[itemId];
     if (targetPath) {
@@ -69,8 +83,10 @@ export default function MainLayout({
   };
 
   const handleAccountClick = () => {
+    setIsMobileOpen(false);
     if (!isAuthenticated) {
       navigate('/login');
+      return;
     }
 
     onSelectItem?.('profile');
@@ -78,27 +94,21 @@ export default function MainLayout({
   };
 
   const handleLogoClick = () => {
+    setIsMobileOpen(false);
     onGoHome?.();
     if (!isAuthenticated) {
       navigate('/login');
     }
   };
 
-  const formatFullName = (user) => {
-    if (!user) return '';
-    const fullName = [user.firstName, user.middleName, user.lastName]
+  const formatFullName = (u) => {
+    if (!u) return '';
+    const fullName = [u.firstName, u.middleName, u.lastName]
       .map((part) => (part || '').trim())
       .filter(Boolean)
       .join(' ');
 
-    return fullName || user.login || '';
-  };
-
-  const ROLE_LABELS = {
-    admin: 'Адміністратор',
-    teacher: 'Учитель',
-    student: 'Учень',
-    parent: 'Батько',
+    return fullName || u.login || '';
   };
 
   const formatRole = (role) => {
@@ -106,25 +116,79 @@ export default function MainLayout({
     return ROLE_LABELS[role] || role;
   };
 
-  const { user } = useAuth();
   const fullName = formatFullName(user);
   const roleLabel = formatRole(user?.role);
 
   return (
     <div className="layout">
-      <aside className="sidebar">
+      <div className="mobile-topbar">
+        <button
+          type="button"
+          className="mobile-topbar__menu-btn"
+          aria-label="Відкрити меню"
+          aria-expanded={isMobileOpen}
+          onClick={() => setIsMobileOpen((prev) => !prev)}
+        >
+          ☰
+        </button>
+        <Link
+          to={isAuthenticated ? '/courses' : '/login'}
+          className="mobile-topbar__brand"
+          onClick={handleLogoClick}
+        >
+          <img src={logoImg} alt="LMS COLLAPSE" className="mobile-topbar__logo" />
+          <span className="mobile-topbar__title">LMS COLLAPSE</span>
+        </Link>
+      </div>
+
+      {isMobileOpen && (
+        <div
+          className="sidebar-backdrop"
+          aria-hidden="true"
+          onClick={() => setIsMobileOpen(false)}
+        />
+      )}
+
+      <aside
+        className={`sidebar ${isCollapsed ? 'sidebar--collapsed' : ''} ${
+          isMobileOpen ? 'sidebar--open' : ''
+        }`}
+      >
         <div className="sidebar__top">
-          <Link
-            to={isAuthenticated ? '/courses' : '/login'}
-            className="sidebar__brand"
-            onClick={handleLogoClick}
-          >
-            <img src={logoImg} alt="LMS COLLAPSE" className="sidebar__logo" />
-            <div className="sidebar__brand-text">
-              <strong className="sidebar__title">LMS COLLAPSE</strong>
-              <span className="sidebar__subtitle">Study now.</span>
-            </div>
-          </Link>
+          <div className="sidebar__brand-row">
+            <Link
+              to={isAuthenticated ? '/courses' : '/login'}
+              className="sidebar__brand"
+              onClick={handleLogoClick}
+            >
+              <img src={logoImg} alt="LMS COLLAPSE" className="sidebar__logo" />
+              <div className="sidebar__brand-text">
+                <strong className="sidebar__title">LMS COLLAPSE</strong>
+                <div className="sidebar__subline">
+                  <span className="sidebar__subtitle">Study now.</span>
+                  <button
+                    type="button"
+                    className="sidebar__collapse-btn"
+                    title={isCollapsed ? 'Розгорнути панель' : 'Згорнути панель'}
+                    aria-label={isCollapsed ? 'Розгорнути панель' : 'Згорнути панель'}
+                    aria-pressed={isCollapsed}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setIsCollapsed((prev) => !prev);
+                    }}
+                  >
+                    <img
+                      src={arrowIcon}
+                      alt=""
+                      aria-hidden="true"
+                      className="sidebar__collapse-icon"
+                    />
+                  </button>
+                </div>
+              </div>
+            </Link>
+          </div>
 
           <nav className="sidebar__nav" aria-label="Основна навігація">
             {MAIN_ITEMS.map((item) => {
@@ -135,12 +199,13 @@ export default function MainLayout({
                   key={item.id}
                   disabled={!isAuthenticated}
                   type="button"
+                  title={isCollapsed ? item.label : undefined}
                   aria-current={isSelected ? 'page' : undefined}
                   className={`nav-btn ${isSelected ? 'nav-btn--active' : ''}`}
                   onClick={() => handleItemClick(item.id)}
                 >
                   <img src={item.icon} alt="" aria-hidden="true" className="nav-btn__icon" />
-                  <span>{item.label}</span>
+                  <span className="nav-btn__label">{item.label}</span>
                 </button>
               );
             })}
@@ -152,27 +217,31 @@ export default function MainLayout({
             {isAdmin && isAuthenticated && (
               <button
                 type="button"
+                title={isCollapsed ? 'Адміністратор' : undefined}
                 aria-current={currentActiveItem === 'admin' ? 'page' : undefined}
-                className={`nav-btn nav-btn--admin ${currentActiveItem === 'admin' ? 'nav-btn--active' : ''
-                  }`}
+                className={`nav-btn nav-btn--admin ${
+                  currentActiveItem === 'admin' ? 'nav-btn--active' : ''
+                }`}
                 onClick={() => handleItemClick('admin')}
               >
                 <img src={adminIcon} alt="" aria-hidden="true" className="nav-btn__icon" />
-                <span>Адміністратор</span>
+                <span className="nav-btn__label">Адміністратор</span>
               </button>
             )}
 
             <button
               type="button"
-              aria-current={
-                isAccountActive ? 'page' : undefined
+              title={
+                isCollapsed ? (isAuthenticated ? 'Профіль' : 'Увійти') : undefined
               }
-              className={`nav-btn ${isAccountActive ? 'nav-btn--active' : ''
-                }`}
+              aria-current={isAccountActive ? 'page' : undefined}
+              className={`nav-btn ${isAccountActive ? 'nav-btn--active' : ''}`}
               onClick={handleAccountClick}
             >
               <img src={profileIcon} alt="" aria-hidden="true" className="nav-btn__icon" />
-              <span>{isAuthenticated ? 'Профіль' : 'Увійти'}</span>
+              <span className="nav-btn__label">
+                {isAuthenticated ? 'Профіль' : 'Увійти'}
+              </span>
             </button>
           </div>
 

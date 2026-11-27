@@ -7,6 +7,8 @@ import CourseItemViewer from '../components/CourseItemViewer';
 import CourseSidebarActions from '../components/CourseSidebarActions';
 import SectionEditorPanel from '../components/SectionEditorPanel';
 import CourseEditorPanel from '../components/CourseEditorPanel';
+import CourseJournalPanel from '../components/CourseJournalPanel';
+import CourseAttendancePanel from '../components/CourseAttendancePanel';
 import PageLoader from '../components/PageLoader';
 import { useAuth } from '../context/AuthContext';
 import './CourseDetail.css';
@@ -58,6 +60,8 @@ export default function CourseDetailPage() {
   const [activeContentItem, setActiveContentItem] = useState(null);
   const [editingSectionId, setEditingSectionId] = useState(null);
   const [editingLessonItem, setEditingLessonItem] = useState(false);
+  const [isJournalOpen, setIsJournalOpen] = useState(false);
+  const [isAttendanceOpen, setIsAttendanceOpen] = useState(false);
   const [isEditingCourse, setIsEditingCourse] = useState(
     searchParams.get('edit') === '1'
   );
@@ -166,20 +170,54 @@ export default function CourseDetailPage() {
   const editingSectionNumber =
     editingSection?.number ?? (editingSectionIndex >= 0 ? editingSectionIndex + 1 : 1);
 
-  const openCourseEditor = () => {
-    if (!canManage) return;
+  const clearEditQueryParam = () => {
+    if (searchParams.get('edit')) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete('edit');
+      setSearchParams(nextParams, { replace: true });
+    }
+  };
+
+  const resetSubViews = () => {
     setActiveContentItem(null);
     setEditingSectionId(null);
     setEditingLessonItem(false);
+    setIsJournalOpen(false);
+    setIsAttendanceOpen(false);
+  };
+
+  const openCourseEditor = () => {
+    if (!canManage) return;
+    resetSubViews();
     setIsEditingCourse(true);
     setSearchParams({ edit: '1' }, { replace: true });
   };
 
   const closeCourseEditor = () => {
     setIsEditingCourse(false);
-    const nextParams = new URLSearchParams(searchParams);
-    nextParams.delete('edit');
-    setSearchParams(nextParams, { replace: true });
+    clearEditQueryParam();
+  };
+
+  const openCourseJournal = () => {
+    if (!canManage) return;
+    setActiveContentItem(null);
+    setEditingSectionId(null);
+    setEditingLessonItem(false);
+    setIsEditingCourse(false);
+    setIsAttendanceOpen(false);
+    clearEditQueryParam();
+    setIsJournalOpen(true);
+  };
+
+  const openCourseAttendance = () => {
+    if (!canManage) return;
+    setActiveContentItem(null);
+    setEditingSectionId(null);
+    setEditingLessonItem(false);
+    setIsEditingCourse(false);
+    setIsJournalOpen(false);
+    clearEditQueryParam();
+    setIsAttendanceOpen(true);
   };
 
   const toggleSection = (secId) => {
@@ -371,9 +409,7 @@ export default function CourseDetailPage() {
             type="button"
             className="course-detail__crumb-link"
             onClick={() => {
-              setActiveContentItem(null);
-              setEditingSectionId(null);
-              setEditingLessonItem(false);
+              resetSubViews();
               setIsEditingCourse(false);
               navigate('/courses');
             }}
@@ -410,6 +446,30 @@ export default function CourseDetailPage() {
                 #{editingSectionNumber} {editingSection.title}
               </span>
             </>
+          ) : isJournalOpen && canManage ? (
+            <>
+              <button
+                type="button"
+                className="course-detail__crumb-link"
+                onClick={() => setIsJournalOpen(false)}
+              >
+                {courseTitle}
+              </button>
+              <span className="course-detail__crumb-sep">/</span>
+              <span className="course-detail__crumb-current">Журнал</span>
+            </>
+          ) : isAttendanceOpen && canManage ? (
+            <>
+              <button
+                type="button"
+                className="course-detail__crumb-link"
+                onClick={() => setIsAttendanceOpen(false)}
+              >
+                {courseTitle}
+              </button>
+              <span className="course-detail__crumb-sep">/</span>
+              <span className="course-detail__crumb-current">Відмічення присутності</span>
+            </>
           ) : isEditingCourse && canManage ? (
             <>
               <button
@@ -445,6 +505,16 @@ export default function CourseDetailPage() {
                       'blue',
                   }));
                 }}
+              />
+            ) : isJournalOpen && canManage ? (
+              <CourseJournalPanel
+                courseId={course.id}
+                onClose={() => setIsJournalOpen(false)}
+              />
+            ) : isAttendanceOpen && canManage ? (
+              <CourseAttendancePanel
+                courseId={course.id}
+                onClose={() => setIsAttendanceOpen(false)}
               />
             ) : activeContentItem ? (
               <CourseItemViewer
@@ -488,19 +558,17 @@ export default function CourseDetailPage() {
                 icons={programIcons}
                 onToggleSection={toggleSection}
                 onSelectItem={(it) => {
-                  setEditingSectionId(null);
-                  setEditingLessonItem(false);
+                  resetSubViews();
                   setIsEditingCourse(false);
                   setActiveContentItem(it);
                 }}
                 onEditSection={(sec) => {
-                  setActiveContentItem(null);
-                  setEditingLessonItem(false);
+                  resetSubViews();
                   setIsEditingCourse(false);
                   setEditingSectionId(sec.id || sec._id);
                 }}
                 onEditItem={(it) => {
-                  setEditingSectionId(null);
+                  resetSubViews();
                   setIsEditingCourse(false);
                   setEditingLessonItem(true);
                   setActiveContentItem(it);
@@ -517,9 +585,7 @@ export default function CourseDetailPage() {
                 canManage={false}
                 showCompletedCount={isViewer}
                 onOpen={() => {
-                  setActiveContentItem(null);
-                  setEditingSectionId(null);
-                  setEditingLessonItem(false);
+                  resetSubViews();
                   closeCourseEditor();
                 }}
               />
@@ -531,12 +597,11 @@ export default function CourseDetailPage() {
               icons={sidebarIcons}
               onAddSection={handleAddSection}
               onEditCourse={openCourseEditor}
-              onOpenJournal={() => console.log('Журнал:', course.id)}
-              onOpenAttendance={() => console.log('Відмітити присутність:', course.id)}
+              onOpenJournal={openCourseJournal}
+              onOpenAttendance={openCourseAttendance}
               onOpenSettings={() => console.log('Налаштування курсу:', course.id)}
               onSelectTask={(task) => {
-                setEditingSectionId(null);
-                setEditingLessonItem(false);
+                resetSubViews();
                 setIsEditingCourse(false);
                 setActiveContentItem(task);
               }}

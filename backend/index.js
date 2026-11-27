@@ -14,6 +14,7 @@ import lessonRoutes from './routes/lessons.js';
 import exerciseRoutes from './routes/exercises.js';
 import quizRoutes from './routes/quizzes.js';
 import adminClassesRoutes from './routes/adminClasses.js';
+import journalRoutes from './routes/journal.js';
 
 import { connectDB } from './config/db.js';
 
@@ -39,6 +40,7 @@ app.use('/api/lessons', lessonRoutes);
 app.use('/api/exercises', exerciseRoutes);
 app.use('/api/quizzes', quizRoutes);
 app.use('/api/admin/classes', adminClassesRoutes);
+app.use('/api/journal', journalRoutes);
 
 async function startServer() {
   await connectDB();

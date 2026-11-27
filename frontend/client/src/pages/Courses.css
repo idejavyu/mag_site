@@ -2,6 +2,9 @@
 .courses-page {
   padding: 16px 0;
   color: inherit;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .courses-page__breadcrumbs {
@@ -13,6 +16,7 @@
   line-height: 1.4;
   color: #9ca3af;
   margin-bottom: 10px;
+  min-width: 0;
 }
 
 .courses-page__breadcrumb-btn {
@@ -36,6 +40,7 @@
   gap: 16px;
   flex-wrap: wrap;
   margin-bottom: 20px;
+  min-width: 0;
 }
 
 .courses-page__header-text {
@@ -43,12 +48,15 @@
   flex-direction: column;
   gap: 6px;
   text-align: left;
+  min-width: 0;
+  flex: 1 1 220px;
 }
 
 .courses-page__title {
   margin: 0;
   font-size: 2rem;
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .courses-page__subtitle {
@@ -56,6 +64,7 @@
   font-size: 0.95rem;
   line-height: 1.45;
   color: #9ca3af;
+  overflow-wrap: anywhere;
 }
 
 .courses-page__btn,
@@ -64,6 +73,9 @@
   border-radius: 6px;
   color: #f3f4f6;
   font-size: 0.92rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .courses-page__btn {
@@ -100,6 +112,8 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
   background-color: #1e242b;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .courses-page__control {
@@ -109,7 +123,7 @@
 
 .courses-page__control--search {
   flex: 1 1 220px;
-  min-width: 180px;
+  min-width: 0;
 }
 
 .courses-page__control option {
@@ -121,6 +135,7 @@
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .courses-page__pill {
@@ -131,12 +146,14 @@
   color: #e5e7eb;
   font-size: 0.88rem;
   cursor: pointer;
+  box-sizing: border-box;
 }
 
 .courses-page__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
+  min-width: 0;
 }
 
 @media (max-width: 1280px) {
@@ -153,7 +170,7 @@
 
 @media (max-width: 600px) {
   .courses-page__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -164,6 +181,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
 }
 
 .course-detail__practice-meta-card,
@@ -175,6 +193,8 @@
   flex-direction: column;
   gap: 10px;
   text-align: left;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .course-detail__practice-meta-row {
@@ -190,6 +210,7 @@
   font-size: 0.94rem;
   line-height: 1.45;
   color: #1e293b;
+  overflow-wrap: anywhere;
 }
 
 .course-detail__runner-topbar {
@@ -201,6 +222,8 @@
   background-color: #cbd5e1;
   border-radius: 10px;
   padding: 10px 14px;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .course-detail__runner-badge {
@@ -210,6 +233,7 @@
 
 .course-detail__runner-timers {
   display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   font-size: 0.9rem;
   font-weight: 600;
@@ -220,6 +244,7 @@
   font-weight: 700;
   font-size: 0.98rem;
   color: #0f172a;
+  overflow-wrap: anywhere;
 }
 
 .course-detail__submissions-history {
@@ -230,6 +255,7 @@
   padding-top: 14px;
   border-top: 1px solid #cbd5e1;
   text-align: left;
+  min-width: 0;
 }
 
 .course-detail__history-item {
@@ -239,6 +265,8 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .course-detail__history-head {
@@ -247,4 +275,35 @@
   gap: 14px;
   font-size: 0.88rem;
   color: #0f172a;
+}
+
+/* Мобільна адаптація для сторінки курсів та форми створення діяльності */
+@media (max-width: 768px) {
+  .create-activity-page,
+  .create-activity-page__form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .create-activity-page > *,
+  .create-activity-page__form > *,
+  .create-activity-page__form * {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .create-activity-page__form input,
+  .create-activity-page__form select,
+  .create-activity-page__form textarea,
+  .create-activity-page__form button {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
 }
